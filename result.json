@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "type": "Hard-coded secret",
+      "original": "THIRD_PARTY_API_KEY = \"sk_live_1234567890abcdef\"",
+      "fixed": "THIRD_PARTY_API_KEY = os.getenv(\"THIRD_PARTY_API_KEY\")"
+    },
+    {
+      "type": "Hard-coded secret",
+      "original": "DB_PASSWORD = \"password123\"",
+      "fixed": "DB_PASSWORD = os.getenv(\"DB_PASSWORD\")"
+    },
+    {
+      "type": "Hard-coded secret",
+      "original": "JWT_SECRET = \"my_jwt_secret_key\"",
+      "fixed": "JWT_SECRET = os.getenv(\"JWT_SECRET\")"
+    },
+    {
+      "type": "SQL injection",
+      "original": "    cursor.execute(query)",
+      "fixed": "        cursor.execute(query, (username,))"
+    },
+    {
+      "type": "SSRF",
+      "original": "    res = requests.get(url)",
+      "fixed": "    response = requests.get(url, timeout=5)"
+    },
+    {
+      "type": "Command injection",
+      "original": "    os.system(f\"tar -czf backup.tar.gz {filename}\")",
+      "fixed": "    run_backup(filename)"
+    },
+    {
+      "type": "Unsafe deserialization",
+      "original": "        return eval(config_str)",
+      "fixed": "            return ast.literal_eval(config_str)"
+    },
+    {
+      "type": "Debug mode enabled",
+      "original": "    app.run(debug=True)",
+      "fixed": "    app.run(debug=debug_flag)"
+    }
+  ]
+}
