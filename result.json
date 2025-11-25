@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "type": "Hard-coded secret",
+      "original": "THIRD_PARTY_API_KEY = \"sk_live_1234567890abcdef\"",
+      "fixed": "THIRD_PARTY_API_KEY = os.environ.get(\"THIRD_PARTY_API_KEY\")"
+    },
+    {
+      "type": "Hard-coded secret",
+      "original": "DB_PASSWORD = \"password123\"",
+      "fixed": "THIRD_PARTY_API_KEY = os.environ.get(\"THIRD_PARTY_API_KEY\")"
+    },
+    {
+      "type": "Hard-coded secret",
+      "original": "JWT_SECRET = \"my_jwt_secret_key\"",
+      "fixed": "THIRD_PARTY_API_KEY = os.environ.get(\"THIRD_PARTY_API_KEY\")"
+    },
+    {
+      "type": "SQL injection",
+      "original": "query = f\"SELECT id, name, email FROM users WHERE name = '{username}'\"",
+      "fixed": "\"\"\"Safely query SQLite using parameterized queries to prevent SQL injection."
+    },
+    {
+      "type": "SSRF",
+      "original": "def fetch_remote_resource(url):",
+      "fixed": "from urllib.parse import urlparse"
+    },
+    {
+      "type": "SSRF",
+      "original": "res = requests.get(url)",
+      "fixed": "from urllib.parse import urlparse"
+    },
+    {
+      "type": "Command injection",
+      "original": "os.system(f\"tar -czf backup.tar.gz {filename}\")",
+      "fixed": "safe_name = os.path.basename(filename)"
+    },
+    {
+      "type": "Unsafe deserialization",
+      "original": "return eval(config_str)",
+      "fixed": "\"\"\"Only parse JSON configuration; no eval/exec allowed.\"\"\""
+    },
+    {
+      "type": "SSRF",
+      "original": "return {\"data\": fetch_remote_resource(url)}",
+      "fixed": "from urllib.parse import urlparse"
+    }
+  ]
+}
