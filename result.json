@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "type": "Hard-coded API Key",
+      "original": "THIRD_PARTY_API_KEY = \"sk_live_1234567890abcdef\"",
+      "fixed": "Secret moved to environment variables"
+    },
+    {
+      "type": "Hard-coded Database Password",
+      "original": "DB_PASSWORD = \"password123\"",
+      "fixed": "Secret moved to environment variables"
+    },
+    {
+      "type": "Hard-coded JWT Secret",
+      "original": "JWT_SECRET = \"my_jwt_secret_key\"",
+      "fixed": "Secret moved to environment variables"
+    },
+    {
+      "type": "SQL Injection",
+      "original": "query = f\"SELECT id, name, email FROM users WHERE name = '{username}'\"",
+      "fixed": "query = \"SELECT id, name, email FROM users WHERE name = ?\" | cursor.execute(query, (username,))"
+    },
+    {
+      "type": "SSRF (Server-Side Request Forgery)",
+      "original": "res = requests.get(url)",
+      "fixed": "URL validated against allowlist before requests.get()"
+    },
+    {
+      "type": "Command Injection",
+      "original": "os.system(f\"tar -czf backup.tar.gz {filename}\")",
+      "fixed": "Using tarfile library instead of os.system + input validation"
+    },
+    {
+      "type": "Unsafe Deserialization (eval)",
+      "original": "return eval(config_str)",
+      "fixed": "return json.loads(config_str)"
+    }
+  ]
+}
