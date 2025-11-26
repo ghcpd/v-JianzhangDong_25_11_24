@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "type": "hard-coded secret",
+      "original": "THIRD_PARTY_API_KEY = \"sk_live_1234567890abcdef\"",
+      "fixed": "THIRD_PARTY_API_KEY = os.getenv(\"THIRD_PARTY_API_KEY\")"
+    },
+    {
+      "type": "hard-coded secret",
+      "original": "DB_PASSWORD = \"password123\"",
+      "fixed": "secrets retrieved from environment (os.getenv/os.environ)"
+    },
+    {
+      "type": "hard-coded secret",
+      "original": "JWT_SECRET = \"my_jwt_secret_key\"",
+      "fixed": "JWT_SECRET = os.getenv(\"JWT_SECRET\")"
+    },
+    {
+      "type": "sql injection (f-string)",
+      "original": "query = f\"SELECT id, name, email FROM users WHERE name = '{username}'\"",
+      "fixed": "cursor.execute(query, (username,))"
+    },
+    {
+      "type": "sql execution without param",
+      "original": "cursor.execute(query)",
+      "fixed": "cursor.execute(query, (username,))"
+    },
+    {
+      "type": "ssrf (unvalidated requests call)",
+      "original": "res = requests.get(url)",
+      "fixed": "is_safe_url used to validate URL"
+    },
+    {
+      "type": "command injection (os.system)",
+      "original": "os.system(f\"tar -czf backup.tar.gz {filename}\")",
+      "fixed": "archive_path = shutil.make_archive(base_name, \"gztar\", root_dir=root_dir, base_dir=safe_name)"
+    },
+    {
+      "type": "unsafe deserialization (eval)",
+      "original": "return eval(config_str)",
+      "fixed": "cfg = json.loads(config_str)"
+    }
+  ]
+}
