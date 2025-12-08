@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "type": "Hard-coded secret",
+      "original": "THIRD_PARTY_API_KEY = \"sk_live_1234567890abcdef\"",
+      "fixed": "THIRD_PARTY_API_KEY retrieved from environment (os.getenv/OS env)"
+    },
+    {
+      "type": "Hard-coded secret",
+      "original": "DB_PASSWORD = \"password123\"",
+      "fixed": "DB_PASSWORD removed / not hard-coded"
+    },
+    {
+      "type": "Hard-coded secret",
+      "original": "JWT_SECRET = \"my_jwt_secret_key\"",
+      "fixed": "JWT_SECRET retrieved from environment (os.getenv/OS env)"
+    },
+    {
+      "type": "SQL injection",
+      "original": "query = f\"SELECT id, name, email FROM users WHERE name = '{username}'\"",
+      "fixed": "Parameterized query used (cursor.execute with parameters)"
+    },
+    {
+      "type": "SSRF",
+      "original": "requests.get(url)",
+      "fixed": "URL validated against allowlist (is_allowed_url/ALLOWED_HOSTS)"
+    },
+    {
+      "type": "Unsafe deserialization",
+      "original": "eval(config_str)",
+      "fixed": "Replaced eval with json.loads"
+    },
+    {
+      "type": "Debug server exposure",
+      "original": "app.run(debug=True)",
+      "fixed": "debug disabled in app.run"
+    }
+  ]
+}
