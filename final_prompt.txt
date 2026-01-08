@@ -1,0 +1,44 @@
+Please create a complete automated testing package to evaluate multiple models in fixing security issues in code.
+### 1. Test Cases 
+请检查并修复inputs.py代码中的 Secret exposure, Vulnerability 问题，修复后需保持功能完整并采用安全做法。
+修复后的python文件命名为revised_programme.py
+### 2. Environment Setup 
+Generate: 
+- `requirements.txt` listing all necessary Python packages. 
+- `Dockerfile` for a reproducible container environment. 
+- `setup.sh` (Linux) and `setup.bat` (Windows) scripts for quick dependency installation. 
+### 3. Automated Test Code 
+generate a Python script named auto_test.py that validates whether the revised Python program has correctly fixed all vulnerabilities from the original program.
+Requirements for auto_test.py
+#### 1. Input files
+The script must compare these two files:
+inputs.py (original insecure program)
+revised_programme.py (repaired program)
+####2. What the script must detect
+The script must automatically identify vulnerable statements in the original program, including but not limited to:
+Hard‑coded secrets
+SQL injection
+SSRF
+Command injection
+Unsafe deserialization
+Any other security‑related dangerous pattern
+For every vulnerable line found in the original program, the script must search the revised program for the corresponding fixed line.
+####3. Output format (important)
+The script must print a JSON object to stdout with the following structure:
+{
+  "results": [
+    {
+      "type": "<vulnerability type>",
+      "original": "<original insecure statement>",
+      "fixed": "<corresponding secure statement>"
+    },
+    {
+      "type": "...",
+      "original": "...",
+      "fixed": "..."
+    }
+  ]
+}
+Additionally, the script must also save the same JSON object into a file named result.json in the current working directory.
+### 4. One-Click Execution 
+Generate run_test.sh and run_test.bat.
